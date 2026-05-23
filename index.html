@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ScalpIQ — Momentum Trade Analyzer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="scanline"></div>
+
+<header>
+  <div class="logo">
+    <span class="logo-icon">⚡</span>
+    <span class="logo-text">ScalpIQ</span>
+    <span class="logo-sub">momentum analyzer</span>
+  </div>
+  <div class="header-right">
+    <div class="market-status" id="marketStatus">
+      <span class="status-dot"></span>
+      <span id="statusText">Checking market…</span>
+    </div>
+    <div class="clock" id="clock"></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-label">fast trades. smart exits. no guessing.</div>
+    <h1>Find your next<br /><em>momentum move</em></h1>
+    <p class="hero-sub">Live options flow + AI analysis built for scalpers, not investors.</p>
+  </section>
+
+  <section class="search-section">
+    <div class="search-bar">
+      <span class="search-icon">$</span>
+      <input type="text" id="tickerInput" placeholder="Enter ticker — AAPL, TSLA, NVDA, SPY…" maxlength="6" autocomplete="off" />
+      <button id="analyzeBtn" onclick="runAnalysis()">
+        <span class="btn-text">Analyze</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+    <div class="quick-tickers">
+      <span class="qt-label">Quick:</span>
+      <button class="qt-btn" onclick="quickTicker('SPY')">SPY</button>
+      <button class="qt-btn" onclick="quickTicker('AAPL')">AAPL</button>
+      <button class="qt-btn" onclick="quickTicker('TSLA')">TSLA</button>
+      <button class="qt-btn" onclick="quickTicker('NVDA')">NVDA</button>
+      <button class="qt-btn" onclick="quickTicker('AMD')">AMD</button>
+      <button class="qt-btn" onclick="quickTicker('META')">META</button>
+      <button class="qt-btn" onclick="quickTicker('QQQ')">QQQ</button>
+    </div>
+  </section>
+
+  <section id="outputSection" class="output-section hidden">
+    <div id="output"></div>
+  </section>
+
+  <section class="history-section" id="historySection" style="display:none">
+    <div class="section-header">
+      <h3>Trade log</h3>
+      <button class="clear-btn" onclick="clearHistory()">Clear all</button>
+    </div>
+    <div id="historyList" class="history-list"></div>
+  </section>
+</main>
+
+<footer>
+  <p>ScalpIQ uses live data from <strong>Polygon.io</strong> and AI analysis from <strong>Claude</strong>. Not financial advice. All trades carry risk — never risk more than you can afford to lose.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
