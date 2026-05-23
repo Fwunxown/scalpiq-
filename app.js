@@ -1,4 +1,4 @@
-const POLYGON_KEY = '6ZapCsJLUNRvryKjiOGrmN_7vZP7gWfH';
+const POLYGON_KEY = 'KQqRWK3vYsn6h0PGrNV0GnYFZ1T7_5WR';
 const ANTHROPIC_KEY = '';
 
 let tradeHistory = JSON.parse(localStorage.getItem('scalpiq_history') || '[]');
